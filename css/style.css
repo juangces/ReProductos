@@ -1,0 +1,164 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap');
+
+* {
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --color-principal: #6ABF3D;
+    /* verde hoja */
+    --color-acento: #fbfbfb;
+    /* verde lima suave */
+    --color-secundario: #2E7D32;
+    /* verde bosque */
+    --color-fondo: #E6F4E6;
+    /* verde menta suave */
+    --color-texto: #2F4F2F;
+    /* texto principal */
+}
+
+html {
+    font-size: 16;
+    font-family: "Poppins", sans-serif;
+    scroll-behavior: smooth;
+}
+
+body {
+    background-color: var(--color-fondo);
+
+    header {
+        border-bottom: 1px solid var(--color-texto);
+
+        .cabecera {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin: 1rem 2rem;
+
+            img {
+                width: 5rem;
+            }
+
+            h1 {
+                color: var(--color-secundario);
+            }
+        }
+    }
+
+    nav {
+        margin: 2rem auto;
+
+        ul {
+            list-style: none;
+            display: flex;
+            justify-content: space-around;
+
+            li {
+                padding: 0.25rem 1rem;
+                border: 1px solid;
+                border-radius: 0.75rem;
+                background-color: var(--color-principal);
+                color: var(--color-texto);
+                cursor: pointer;
+
+                a {
+                    text-decoration: none;
+                    color: var(--color-acento);
+                }
+            }
+
+            li:hover {
+                background-color: var(--color-acento);
+
+                a {
+                    color: var(--color-principal);
+                }
+            }
+        }
+    }
+
+    main {
+        background-image: url('../assets/img/ReProductosFondo.png');
+        background-repeat: no-repeat;
+        background-size: cover;
+        height: 22rem;
+        position: relative;
+
+        h2 {
+            position: absolute;
+            top: 50%;
+            left: 2rem;
+            color: var(--color-texto);
+            text-shadow: 4px 4px 4px var(--color-principal);
+        }
+    }
+
+    .container-products {
+        margin: 0 auto;
+        text-align: center;
+        h3{
+            color: var(--color-texto);
+            font-weight: 600;
+            text-transform: uppercase;
+            padding: 1rem;
+        }  
+        .catalogo {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr));
+            gap: 2rem;
+            padding: 0 2rem;
+            justify-items: center;
+
+            .card {
+                width: 100%;
+                border: 1px solid var(--color-texto);
+                border-radius: 0.5rem;
+                background-color: var(--color-principal);
+                box-shadow: 0 4px 4px var(--color-secundario);
+                padding: 0.5rem;
+                transition: all 0.3s ease-in-out;
+                a {
+                    text-decoration: none;
+                    color: var(--color-texto);
+                    h4 {
+                        font-size: 1.2rem;
+                    }
+                    img {
+                        width: 100%;
+                        margin: 0.5rem auto ;
+                        border-radius: 0.5rem;
+                    }
+                    p {
+                        span {
+                            font-weight: 700;
+                            padding: 0.25rem;
+                            background-color: rgb(155, 187, 141);
+                            border-radius: 0.5rem;
+                        }
+                    }
+                }
+                button {
+                        margin-top: 1rem;
+                        padding: 0.5rem 1rem;
+                        border: none;
+                        border-radius: 0.5rem;
+                        background-color: var(--color-texto);
+                        color: var(--color-acento);
+                        cursor: pointer;
+
+                        &:hover {
+                            background-color: var(--color-acento);
+                            color: var(--color-texto);
+                            border: 1px solid var(--color-texto);
+                        }
+                }
+                &:hover {
+                    transform: scale(1.1);
+                    box-shadow: 0 8px 8px var(--color-secundario);
+                }
+            }
+        }         
+    }
+}
